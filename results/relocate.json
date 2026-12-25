@@ -1,0 +1,146 @@
+[
+ {
+  "points": "learned",
+  "damage": "as filmed",
+  "pictures": 127,
+  "found": 0.937007874015748,
+  "wrong": 0.0,
+  "miss": 0.019011806297940956
+ },
+ {
+  "points": "learned",
+  "damage": "dark",
+  "pictures": 127,
+  "found": 0.8740157480314961,
+  "wrong": 0.0,
+  "miss": 0.01799889931306366
+ },
+ {
+  "points": "learned",
+  "damage": "blurred",
+  "pictures": 127,
+  "found": 0.8582677165354331,
+  "wrong": 0.0,
+  "miss": 0.018357032138588317
+ },
+ {
+  "points": "learned",
+  "damage": "noisy",
+  "pictures": 127,
+  "found": 0.8740157480314961,
+  "wrong": 0.0,
+  "miss": 0.018457862336064904
+ },
+ {
+  "points": "learned",
+  "damage": "half covered",
+  "pictures": 127,
+  "found": 0.8110236220472441,
+  "wrong": 0.0,
+  "miss": 0.01958598393781688
+ },
+ {
+  "points": "learned",
+  "damage": "tilted by 45\u00b0",
+  "pictures": 127,
+  "found": 0.8188976377952756,
+  "wrong": 0.0,
+  "miss": 0.017451371139664273
+ },
+ {
+  "points": "rounded",
+  "damage": "as filmed",
+  "pictures": 127,
+  "found": 0.9133858267716536,
+  "wrong": 0.0,
+  "miss": 0.01970337137482141
+ },
+ {
+  "points": "rounded",
+  "damage": "dark",
+  "pictures": 127,
+  "found": 0.8740157480314961,
+  "wrong": 0.0,
+  "miss": 0.018037050281280623
+ },
+ {
+  "points": "rounded",
+  "damage": "blurred",
+  "pictures": 127,
+  "found": 0.8503937007874016,
+  "wrong": 0.0,
+  "miss": 0.021489581311659352
+ },
+ {
+  "points": "rounded",
+  "damage": "noisy",
+  "pictures": 127,
+  "found": 0.8740157480314961,
+  "wrong": 0.0,
+  "miss": 0.01863016960747927
+ },
+ {
+  "points": "rounded",
+  "damage": "half covered",
+  "pictures": 127,
+  "found": 0.7795275590551181,
+  "wrong": 0.0,
+  "miss": 0.0202514090517855
+ },
+ {
+  "points": "rounded",
+  "damage": "tilted by 45\u00b0",
+  "pictures": 127,
+  "found": 0.8188976377952756,
+  "wrong": 0.0,
+  "miss": 0.018598831705296033
+ },
+ {
+  "points": "orb",
+  "damage": "as filmed",
+  "pictures": 127,
+  "found": 0.7874015748031497,
+  "wrong": 0.0,
+  "miss": 0.02530349168189685
+ },
+ {
+  "points": "orb",
+  "damage": "dark",
+  "pictures": 127,
+  "found": 0.7480314960629921,
+  "wrong": 0.015748031496062992,
+  "miss": 0.023465877679895594
+ },
+ {
+  "points": "orb",
+  "damage": "blurred",
+  "pictures": 127,
+  "found": 0.6771653543307087,
+  "wrong": 0.015748031496062992,
+  "miss": 0.02903327059963106
+ },
+ {
+  "points": "orb",
+  "damage": "noisy",
+  "pictures": 127,
+  "found": 0.7952755905511811,
+  "wrong": 0.0,
+  "miss": 0.02519881950470508
+ },
+ {
+  "points": "orb",
+  "damage": "half covered",
+  "pictures": 127,
+  "found": 0.33858267716535434,
+  "wrong": 0.0,
+  "miss": 0.030663075996117894
+ },
+ {
+  "points": "orb",
+  "damage": "tilted by 45\u00b0",
+  "pictures": 127,
+  "found": 0.7480314960629921,
+  "wrong": 0.0,
+  "miss": 0.025811409335844786
+ }
+]

@@ -83,12 +83,12 @@ def loops_chart(drift):
         if None not in pair
     ]
     pick = lambda values: [values[k] for k in known]  # noqa: E731
-    series = [("Recognizes places", "with", 1), ("Does not", "without", 2)]
+    series = [("With loop closing", "with", 1), ("Does not", "without", 2)]
     return {
         "type": "line",
         "x": pick(drift["seconds"]),
         "xLabel": "Seconds",
-        "yLabel": "Distance to the true place, cm",
+        "yLabel": "Position error, cm",
         "series": [
             {"name": name, "y": pick(drift[key]), "color": color} for name, key, color in series
         ],
@@ -102,7 +102,7 @@ def damage_chart(results):
         [damage[0].upper() + damage[1:], share(damage, "learned"), share(damage, "orb")]
         for damage in damages
     ]
-    return table(["Pictures found", "Learned points", "ORB points"], rows)
+    return table(["Images located", "Learned points", "ORB points"], rows)
 
 
 def speed_chart(results):
@@ -116,7 +116,7 @@ def speed_chart(results):
         ]
         for points, title in titles.items()
     ]
-    return table(["Points", "Finding them", "Following them", "Error"], rows)
+    return table(["Points", "Finding points", "Tracking", "Error"], rows)
 
 
 def accuracy_verdict(results):
@@ -128,9 +128,9 @@ def accuracy_verdict(results):
         for of in (lambda name: results.error(name), PUBLISHED.__getitem__)
     )
     return (
-        f"In {better} of {len(TITLES)} recordings, the learned points do better than ORB, "
-        f"the usual ones, in the same program. ORB-SLAM2, a well-known program, has "
-        f"{one(theirs)} cm on average in the {len(shared)} recordings of its paper, and mine has {one(ours)} cm."
+        f"In {better} of {len(TITLES)} recordings, the learned points are more accurate than ORB, "
+        f"the standard method, in the same program. ORB-SLAM2, a well-known program, averages "
+        f"{one(theirs)} cm on the {len(shared)} recordings in its paper, and mine averages {one(ours)} cm."
     )
 
 
@@ -145,8 +145,8 @@ def damage_verdict(results):
     wrong = max(row["wrong"] for (_, points), row in results.places.items() if points == "learned")
     require(wrong == 0, "some answers are wrong now")
     return (
-        "The difference is largest with half of the picture covered. None of the answers with "
-        "learned points was wrong. If too few points agree, the program says that it is lost."
+        "The difference is largest when half of the image is covered. None of the answers with "
+        "learned points was wrong. If too few points match, the program reports that it does not know."
     )
 
 

@@ -1,164 +1,164 @@
 {
- "summary": "A program that builds a 3D map from a moving camera and knows where it is within {bestError} to {worstError} cm, with a network that learned which points are worth remembering.",
- "coverAlt": "An office made of colored points, with the path of the camera that filmed it",
- "dek": "A robot in a new building has no map and no GPS. This program builds the map from a moving camera and finds its own place in it at the same time.",
- "figures": [
-  {
-   "value": "{meanError} cm",
-   "label": "typical error over {recordings} recordings, measured by a motion capture system"
-  },
-  {
-   "value": "{speed}",
-   "label": "pictures each second on one processor core, with the network running on my Robot Vision Engine"
-  },
-  {
-   "value": "{loopGain}x",
-   "label": "less error in the room when the program notices that it came back"
-  },
-  {
-   "value": "{foundLearned}%",
-   "label": "of the damaged pictures from another recording are found in the map. The usual method finds {foundOrb}%"
-  }
- ],
- "mapIntro": "A person carried a camera through an office. Watch the map grow, then switch parts of the program off, and see how the map gets worse.",
- "lostIntro": "The program gets one photo from another recording and has to say where it was taken. Damage the photo until it can no longer find the place.",
- "story": [
-  {
-   "heading": "The Problem",
-   "text": "To make a map, you need to know where you are. To know where you are, you need a map. A robot has to do both at once."
-  },
-  {
-   "heading": "The Idea",
-   "text": "Find a few hundred points that are easy to recognize, like the corner of a book. If they move in the picture, the camera moved."
-  },
-  {
-   "heading": "What Is Learned",
-   "text": "A small network with {parameters} numbers picks the points and describes them. It learned from {trainingPhotos} photos that I bent, darkened and blurred, so it always knew the right answer."
-  },
-  {
-   "heading": "What Is Geometry",
-   "text": "The rest is mathematics that I wrote in C++. It moves cameras and points until every picture agrees with every other one."
-  },
-  {
-   "heading": "Coming Back",
-   "text": "Small errors add up on the way. When the camera sees a known place again, the program knows the whole error and spreads it over the path."
-  },
-  {
-   "heading": "The Test",
-   "text": "The recordings come from the Technical University of Munich. Cameras on the walls measured the true path, so I can compare in centimeters."
-  }
- ],
- "section": [
-  "Every picture goes through these steps. The last two only run when they are needed."
- ],
- "sectionLabels": [
-  [
-   "points",
-   "The network finds up to {points} points and describes each with {numbers} numbers"
+  "summary": "A program that builds a 3D map from a moving camera and tracks the camera's position to within {bestError} to {worstError} cm.",
+  "coverAlt": "An office made of colored points, with the path of the camera that filmed it",
+  "dek": "A robot in a new building has no map and no GPS. This program builds a map from a moving camera and tracks the camera's position in it at the same time. This is called SLAM.",
+  "figures": [
+    {
+      "value": "{meanError} cm",
+      "label": "typical position error over {recordings} public recordings, compared with a motion capture system"
+    },
+    {
+      "value": "{speed}",
+      "label": "images each second on one processor core, with the network running on my Robot Vision Engine"
+    },
+    {
+      "value": "{loopGain}x",
+      "label": "less error in the room recording when the program recognizes places it has seen before"
+    },
+    {
+      "value": "{foundLearned}%",
+      "label": "of damaged images from another recording are located in the map. The standard method finds {foundOrb}%"
+    }
   ],
-  [
-   "match",
-   "Look for the points of the map near the places where they should be now"
+  "mapIntro": "A person carried a camera through an office. Watch the map grow, then switch parts of the program off to see how much each one matters.",
+  "lostIntro": "The program gets one image from another recording and has to work out where it was taken. Damage the image until it can no longer find the position.",
+  "story": [
+    {
+      "heading": "The Problem",
+      "text": "To make a map, you need to know where you are. To know where you are, you need a map. A robot has to do both at once."
+    },
+    {
+      "heading": "The Idea",
+      "text": "Find a few hundred points that are easy to recognize, like the corner of a book. How they move in the image shows how the camera moved."
+    },
+    {
+      "heading": "What Is Learned",
+      "text": "A small neural network with {parameters} parameters picks the points and describes them. I trained it on {trainingPhotos} photos that I bent, darkened and blurred, so the correct answer was always known."
+    },
+    {
+      "heading": "What Is Geometry",
+      "text": "The rest is geometry that I wrote in C++. It adjusts the camera positions and the points until all images agree with each other. This is called bundle adjustment."
+    },
+    {
+      "heading": "Returning to a Place",
+      "text": "Small errors add up over time. When the camera sees a place again, the program can measure the total error and correct the whole path. This is called loop closing."
+    },
+    {
+      "heading": "The Test",
+      "text": "The recordings come from the Technical University of Munich. A motion capture system measured the true path, so I can give the error in centimeters."
+    }
   ],
-  [
-   "pose",
-   "Move the camera until the points land on their pixels, and ignore the wrong ones"
+  "section": [
+    "Every image goes through these steps. The last two only run when they are needed."
   ],
-  [
-   "keep",
-   "Keep a picture that shows something new, and adjust its neighbors"
+  "sectionLabels": [
+    [
+      "points",
+      "The network finds up to {points} points and describes each with {numbers} numbers"
+    ],
+    [
+      "match",
+      "Search for the known map points near where they should appear"
+    ],
+    [
+      "pose",
+      "Calculate the camera position from the matches, and ignore the wrong ones"
+    ],
+    [
+      "keep",
+      "Save an image that shows something new, and adjust the map around it"
+    ],
+    [
+      "loop",
+      "Recognize places seen before and correct the whole map"
+    ]
   ],
-  [
-   "loop",
-   "Recognize old places and pull the whole map into shape"
-  ]
- ],
- "results": [
-  {
-   "short": "Accuracy",
-   "heading": "Within Centimeters",
-   "text": [
-    "Every row is a recording from a camera in the hand. The number is the typical distance to the true path (root mean square), in centimeters.",
-    "{accuracyVerdict}"
-   ],
-   "chart": "@accuracy"
-  },
-  {
-   "short": "Loops",
-   "heading": "Coming Back Helps",
-   "text": [
-    "The graph shows how far off the camera is in the room at each moment.",
-    "Without recognizing places, the error grows to {drift} cm. With it, the error stays below {bounded} cm."
-   ],
-   "chart": "@loops"
-  },
-  {
-   "short": "Damage",
-   "heading": "Harder to Confuse",
-   "text": [
-    "I made the map from one recording and then asked for the place of {pictures} single pictures of another one, without depth. An answer counts if it is within {close} cm.",
-    "{damageVerdict}"
-   ],
-   "chart": "@damage"
-  },
-  {
-   "short": "Speed",
-   "heading": "Fast Enough for a Robot",
-   "text": [
-    "The camera takes 30 pictures each second, so the program has 33 ms for each of them. All times are from one processor core.",
-    "With 8-bit numbers, the network is {roundedGain} times faster and the map is about as good. ORB is the fastest and the least accurate."
-   ],
-   "chart": "@speed"
-  }
- ],
- "log": [
-  {
-   "title": "Lost in a Fast Turn",
-   "symptom": "In one recording the program lost its place after two seconds and never found it again.",
-   "cause": "It waited too long before it kept a new picture. Fewer and fewer known points were left, until only 13 agreed.",
-   "fix": "It now keeps a new picture when fewer than 100 known points agree. It never got lost again."
-  },
-  {
-   "title": "A Room That Was Too Large",
-   "symptom": "The path in one recording was right in shape and off by 6 cm.",
-   "cause": "That camera measured all depths 4% too far. The error is in the files and known to other researchers.",
-   "fix": "I divide by the right number, and the error fell to {largeDeskError} cm."
-  },
-  {
-   "title": "Half of the Answer",
-   "symptom": "The 8-bit network returned the points and no descriptors.",
-   "cause": "My vision engine only knew networks that find objects, and it looked for a last step that this network does not have.",
-   "fix": "The engine now reads from the file which layers are answers. It got 11 more tests, too."
-  },
-  {
-   "title": "Two Programs, One Processor",
-   "symptom": "Making the page data took more than eight minutes and did not end.",
-   "cause": "It ran while the network was still training, and both used all processor cores. They mostly waited for each other.",
-   "fix": "Every program now gets a fixed number of cores. The same work takes one minute."
-  }
- ],
- "testIntro": "{testCount} automated checks run in about {testSeconds} s. Most use a made-up room, where the right answer is known exactly.",
- "tests": [
-  "With exact pictures, the path is right within 1 mm.",
-  "With noise and 10% wrong matches, the error stays below 1 cm.",
-  "Single pictures are found even if half of the matches are wrong.",
-  "It never claims to know a room that it has not seen.",
-  "After ten black pictures, it finds itself again.",
-  "Damaged map files are refused, or used without a crash."
- ],
- "notes": [
-  {
-   "heading": "Where the Numbers Come From",
-   "text": "A script reads every number on this page from saved results. Times are from an Intel Xeon processor."
-  },
-  {
-   "heading": "What Is Left Out",
-   "text": "While it makes a map, the program needs a camera that also measures depth. It expects that most things stand still. A crowd of people would confuse it."
-  },
-  {
-   "heading": "Credits",
-   "text": "Recordings: TUM RGB-D by Sturm and others (2012), CC BY 4.0. Training photos: COCO. The errors of ORB-SLAM2 are from the paper by Mur-Artal and Tardós (2017)."
-  }
- ],
- "run": "# From the repository folder, with Eigen installed\npip install -r requirements.txt\ncmake -B build && cmake --build build\npython3 -m pytest tests\n\n# With the recordings in ~/data/tum\npython3 -m study.compare\npython3 -m study.relocate"
+  "results": [
+    {
+      "short": "Accuracy",
+      "heading": "Accurate to a Few Centimeters",
+      "text": [
+        "Each row is one handheld recording. The number is the typical distance from the true path (root mean square) in centimeters.",
+        "{accuracyVerdict}"
+      ],
+      "chart": "@accuracy"
+    },
+    {
+      "short": "Loops",
+      "heading": "Loop Closing Lowers the Error",
+      "text": [
+        "The graph shows the position error during the room recording.",
+        "Without loop closing, the error grows to {drift} cm. With it, the error stays below {bounded} cm."
+      ],
+      "chart": "@loops"
+    },
+    {
+      "short": "Damage",
+      "heading": "Finding the Position From One Image",
+      "text": [
+        "I built the map from one recording and then asked for the position of {pictures} single images from another one, without depth. An answer counts if it is within {close} cm.",
+        "{damageVerdict}"
+      ],
+      "chart": "@damage"
+    },
+    {
+      "short": "Speed",
+      "heading": "Fast Enough for a Robot",
+      "text": [
+        "The camera takes 30 images each second, so the program has 33 ms for each one. All times are for one processor core.",
+        "With 8-bit numbers, the network is {roundedGain} times faster and the map is about as accurate. ORB is the fastest and the least accurate."
+      ],
+      "chart": "@speed"
+    }
+  ],
+  "log": [
+    {
+      "title": "Tracking Failed in a Fast Turn",
+      "symptom": "In one recording the program lost track of the camera after two seconds and did not recover.",
+      "cause": "It waited too long before saving a new image. The number of known points in view fell to 13.",
+      "fix": "It now saves a new image when fewer than 100 known points match. Tracking has not failed since."
+    },
+    {
+      "title": "Wrong Depth Scale",
+      "symptom": "In one recording the path had the right shape but was off by 6 cm.",
+      "cause": "That camera measured all depths 4% too far. This error in the public data is known.",
+      "fix": "I corrected the scale, and the error fell to {largeDeskError} cm."
+    },
+    {
+      "title": "The Network's Second Output Was Missing",
+      "symptom": "The 8-bit network returned the points but not their descriptions.",
+      "cause": "My vision engine was written for object detectors and expected a final layer that this network does not have.",
+      "fix": "The engine now reads from the file which layers are outputs. I added 11 more tests for it."
+    },
+    {
+      "title": "Two Programs Slowed Each Other Down",
+      "symptom": "Exporting the data for this page took more than eight minutes and did not finish.",
+      "cause": "It ran while the network was still training, and both programs used all processor cores.",
+      "fix": "Each program now gets a fixed number of cores. The same work takes one minute."
+    }
+  ],
+  "testIntro": "{testCount} automated checks run in about {testSeconds} s. Most use a made-up room, where the right answer is known exactly.",
+  "tests": [
+    "With noise-free images, the path is correct within 1 mm.",
+    "With noise and 10% wrong matches, the error stays below 1 cm.",
+    "Single images are located even if half of the matches are wrong.",
+    "It never reports a position in a room that is not in the map.",
+    "After ten black images, it finds the camera position again.",
+    "Damaged map files are refused, or used without a crash."
+  ],
+  "notes": [
+    {
+      "heading": "Where the Numbers Come From",
+      "text": "A script reads every number on this page from saved results. Times are from an Intel Xeon processor."
+    },
+    {
+      "heading": "What Is Left Out",
+      "text": "To build a map, the program needs a camera that also measures depth. It assumes that most of the scene does not move, so a crowd of people would cause errors."
+    },
+    {
+      "heading": "Credits",
+      "text": "Recordings: TUM RGB-D by Sturm and others (2012), CC BY 4.0. Training photos: COCO. The errors of ORB-SLAM2 are from the paper by Mur-Artal and Tardós (2017)."
+    }
+  ],
+  "run": "# From the repository folder, with Eigen installed\npip install -r requirements.txt\ncmake -B build && cmake --build build\npython3 -m pytest tests\n\n# With the recordings in ~/data/tum\npython3 -m study.compare\npython3 -m study.relocate"
 }

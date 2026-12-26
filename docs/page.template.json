@@ -20,8 +20,8 @@
    "label": "of the damaged pictures from another recording are found in the map. The usual method finds {foundOrb}%"
   }
  ],
- "mapIntro": "A person carried a camera through an office. Watch the map grow, then choose what the program may do, and see the room bend.",
- "lostIntro": "The program gets one photo from another recording and has to say where it was taken. Damage the photo until it gives up.",
+ "mapIntro": "A person carried a camera through an office. Watch the map grow, then switch parts of the program off, and see how the map gets worse.",
+ "lostIntro": "The program gets one photo from another recording and has to say where it was taken. Damage the photo until it can no longer find the place.",
  "story": [
   {
    "heading": "The Problem",
@@ -114,7 +114,7 @@
  "log": [
   {
    "title": "Lost in a Fast Turn",
-   "symptom": "In one recording the program lost its way after two seconds and never found it again.",
+   "symptom": "In one recording the program lost its place after two seconds and never found it again.",
    "cause": "It waited too long before it kept a new picture. Fewer and fewer known points were left, until only 13 agreed.",
    "fix": "It now keeps a new picture when fewer than 100 known points agree. It never got lost again."
   },
